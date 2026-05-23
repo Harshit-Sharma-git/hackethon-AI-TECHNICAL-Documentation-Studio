@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DocuForge · AI Technical Documentation Studio</title>
+    <!-- Google Fonts + Font Awesome + highlight.js -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-theme">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f1f5f9;
+            color: #0a0c10;
+            transition: all 0.2s ease;
+        }
+
+        body.dark {
+            background: #030712;
+            color: #eef2ff;
+        }
+
+        /* glass-morphism container */
+        .app-wrapper {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        /* header with glow effect */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 0.8rem 1.8rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        body.dark .header {
+            background: rgba(15, 23, 42, 0.6);
+            border-color: rgba(71, 85, 105, 0.5);
+        }
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #a855f7, #ec489a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .badge-pro {
+            background: linear-gradient(145deg, #10b981, #059669);
+            padding: 0.2rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            color: white;
+        }
+        .theme-btn {
+            background: #1e293b;
+            border: none;
+            border-radius: 3rem;
+            padding: 0.5rem 1.2rem;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            transition: 0.2s;
+            color: white;
+        }
+        body.dark .theme-btn {
+            background: #334155;
+        }
+
+        /* enhanced grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+        @media (max-width: 950px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .app-wrapper {
+                padding: 1rem;
+            }
+        }
+
+        /* cards with modern design */
+        .card-modern {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(2px);
+            border-radius: 1.8rem;
+            border: 1px solid rgba(203, 213, 225, 0.5);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.1s ease;
+            overflow: hidden;
+        }
+        body.dark .card-modern {
+            background: rgba(17, 24, 39, 0.9);
+            border-color: #1f2a3e;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+        }
+        .card-header-glow {
+            padding: 1.2rem 1.8rem;
+            background: rgba(248, 250, 252, 0.7);
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+        body.dark .card-header-glow {
+            background: rgba(30, 41, 59, 0.5);
+            border-bottom-color: #253447;
+        }
+        .card-body-modern {
+            padding: 1.8rem;
+        }
+
+        /* stylish inputs */
+        .input-fancy {
+            width: 100%;
+            font-family: 'Inter', monospace;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        body.dark .input-fancy {
+            background: #0f172a;
+            border-color: #2d3a4e;
+            color: #f1f5f9;
+        }
+        .input-fancy:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+            outline: none;
+        }
+        .input-group {
+            margin-bottom: 1.3rem;
+        }
+        .input-group label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.85rem;
+            color: #1e293b;
+        }
+        body.dark .input-group label {
+            color: #cbd5e1;
+        }
+
+        /* buttons */
+        .btn-primary {
+            background: linear-gradient(95deg, #4f46e5, #7c3aed);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.6rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: all 0.2s;
+            box-shadow: 0 8px 14px -6px rgba(79, 70, 229, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 12px 20px -8px rgba(79, 70, 229, 0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            font-weight: 500;
+            padding: 0.7rem 1.3rem;
+            border-radius: 2rem;
+            transition: 0.2s;
+        }
+        body.dark .btn-outline {
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+        .btn-outline:hover {
+            background: #eef2ff;
+        }
+        body.dark .btn-outline:hover {
+            background: #1e293b;
+        }
+        .action-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* output markdown area */
+        .markdown-preview {
+            background: #fafcff;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            max-height: 580px;
+            overflow-y: auto;
+            font-family: 'Inter', monospace;
+        }
+        body.dark .markdown-preview {
+            background: #0b0f17;
+        }
+        pre {
+            background: #f1f5f9;
+            border-radius: 1rem;
+            padding: 1rem;
+            overflow-x: auto;
+            font-size: 0.8rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        body.dark pre {
+            background: #11161f;
+        }
+        .status-badge {
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            background: #e6f0ff;
+            display: inline-block;
+        }
+        body.dark .status-badge {
+            background: #1e293b;
+        }
+        .template-selector {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .pill-template {
+            background: #eef2ff;
+            padding: 0.35rem 1rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .pill-template.active {
+            background: #4f46e5;
+            color: white;
+        }
+        hr {
+            margin: 1rem 0;
+        }
+        i {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <div class="logo">
+            <h1>⚡ DocuForge <span class="badge-pro">AI-PRO</span></h1>
+            <p style="font-size: 0.8rem;">Intelligent technical docs · README · API · Function maps · Changelog</p>
+        </div>
+        <button class="theme-btn" id="globalThemeBtn"><i class="fas fa-palette"></i> <span>Dark/Light</span></button>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- INPUT SECTION with advanced features -->
+        <div class="card-modern">
+            <div class="card-header-glow"><i class="fas fa-microchip"></i> Developer Input Hub</div>
+            <div class="card-body-modern">
+                <div class="template-selector" id="templateSelector">
+                    <span class="pill-template active" data-template="standard">📘 Standard README</span>
+                    <span class="pill-template" data-template="api">🔌 API-First</span>
+                    <span class="pill-template" data-template="minimal">⚡ Minimal + Changelog</span>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-code"></i> 📝 Code Base (paste your source)</label>
+                    <textarea id="codeInputArea" rows="6" class="input-fancy" placeholder="Paste Python, JavaScript, Go, Java, Rust...&#10;Example:&#10;def calculate_mortgage(principal, rate, years):&#10;    monthly_rate = rate / 12 / 100&#10;    payments = years * 12&#10;    return principal * (monthly_rate * (1+monthly_rate)**payments) / ((1+monthly_rate)**payments -1)"></textarea>
+                </div>
+                <div class="input-group">
+                    <label><i class="fab fa-github"></i> 🔗 GitHub Repo URL</label>
+                    <input type="text" id="githubRepoField" class="input-fancy" placeholder="https://github.com/vercel/next.js">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-cloud-upload-alt"></i> 📍 API Endpoint (REST/GraphQL)</label>
+                    <input type="text" id="apiEndpointField" class="input-fancy" placeholder="/api/v2/payments, /graphql, /auth/refresh">
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-key"></i> 🔑 Gemini API Key <span style="font-size:0.7rem;">(<a href="https://aistudio.google.com/app/apikey" target="_blank">get free key</a>)</span></label>
+                    <input type="password" id="apiKeyField" class="input-fancy" placeholder="AIzaSy...">
+                    <div style="font-size:0.7rem; margin-top:0.3rem;"><i class="fas fa-lock"></i> stored locally, never leaves your browser</div>
+                </div>
+                <div class="action-group">
+                    <button id="generateDocsBtn" class="btn-primary"><i class="fas fa-brain"></i> Generate Intelligent Docs</button>
+                    <button id="copyMarkdownBtn" class="btn-outline"><i class="far fa-copy"></i> Copy .md</button>
+                    <button id="downloadMarkdownBtn" class="btn-outline"><i class="fas fa-save"></i> Download .md</button>
+                </div>
+                <div id="liveStatusMsg" class="status-badge"><i class="fas fa-circle-info"></i> Ready — AI will generate full README, function explanation, API reference, setup steps & changelog.</div>
+            </div>
+        </div>
+
+        <!-- OUTPUT SECTION: Real-time preview -->
+        <div class="card-modern">
+            <div class="card-header-glow"><i class="fas fa-file-code"></i> 📄 Live Documentation (Markdown)</div>
+            <div class="card-body-modern markdown-preview" id="outputContainer">
+                <pre style="background: transparent; text-align: center;">✨ Click "Generate Intelligent Docs" — DocuForge will produce production-grade technical documentation.</pre>
+            </div>
+        </div>
+    </div>
+    <div style="margin-top: 1.5rem; text-align: center; font-size: 0.7rem; opacity:0.6;">
+        <i class="fas fa-robot"></i> Advanced AI: analyzes code patterns + GitHub context + API shape → structured README, function docs, API contracts, setup guide + changelog.
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
